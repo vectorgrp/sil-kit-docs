@@ -1,0 +1,356 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Participant &mdash; SIL Kit documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+
+  
+      <script src="../_static/jquery.js"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+      <script src="../_static/doctools.js"></script>
+      <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/version.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Logging Service API" href="services/logging.html" />
+    <link rel="prev" title="Memory Management" href="memory-management.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+	<a class="icon icon-home" href="../contents.html">
+		SIL Kit
+	</a>
+	
+	<div class="version" id="silkit-version" style="margin-bottom: 0.5em;"></div>
+	<br/>
+	
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">SIL Kit Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-users/users.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/developers.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/simulation.html">Simulation Concepts</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="api.html">C/C++ API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="header.html">Header Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory-management.html">Memory Management</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="api.html#c-api">C++ API</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="api.html#participant">Participant</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Participant</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#creating-the-participant">Creating the Participant</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#iparticipant-api">IParticipant API</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#sil-kit-version">SIL Kit Version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#services">Services</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id1">C API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../demos/demos.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities/utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/versioning.html">Semantic Versioning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licenses/license.html">Licenses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/overview.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">SIL Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="api.html">C/C++ API</a></li>
+      <li class="breadcrumb-item active">Participant</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="participant">
+<h1>Participant<a class="headerlink" href="#participant" title="Permalink to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#creating-the-participant" id="id1">Creating the Participant</a></p></li>
+<li><p><a class="reference internal" href="#iparticipant-api" id="id2">IParticipant API</a></p></li>
+<li><p><a class="reference internal" href="#sil-kit-version" id="id3">SIL Kit Version</a></p></li>
+</ul>
+</nav>
+<p>This document describes the main entry point to the SIL Kit simulation, the participant.
+By creating a participant with a given configuration, a connection
+to a simulation is established, and the configured participant joins the simulation.</p>
+<section id="creating-the-participant">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Creating the Participant</a><a class="headerlink" href="#creating-the-participant" title="Permalink to this heading"></a></h2>
+<p>To create an <a class="reference internal" href="#_CPPv4N6SilKit12IParticipantE" title="SilKit::IParticipant"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">IParticipant</span></code></a> you have to include the
+<a class="reference internal" href="header.html#sec-header"><span class="std std-ref">silkit/SilKit.hpp</span></a> and call the Participant API
+factory function:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SilKit</span><span class="o">::</span><span class="n">Config</span><span class="o">::</span><span class="n">ParticipantConfigurationFromFile</span><span class="p">(</span><span class="s">&quot;my_config.yaml&quot;</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">participant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SilKit</span><span class="o">::</span><span class="n">CreateParticipant</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ParticipantName&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">registryUri</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>To take part in the simulation, the participant needs to be initialized with a proper
+configuration, a participant name and optionally the URI of the registry:</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringE">
+<span id="_CPPv3N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringE"></span><span id="_CPPv2N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringE"></span><span id="SilKit::CreateParticipant__std::shared_ptr:SilKit::Config::IParticipantConfiguration:.ssCR"></span><span class="target" id="namespace_sil_kit_1ab603db9af15523ac8fdbddbcc45acbc6"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">CreateParticipant</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Config</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">IParticipantConfiguration</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">participantConfig</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">participantName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6SilKit12IParticipantE" title="SilKit::IParticipant"><span class="n"><span class="pre">IParticipant</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a participant and join the simulation. </p>
+<p>Become a participant based on the the given configuration options.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>participantConfig</strong> – Configuration of the participant </p></li>
+<li><p><strong>participantName</strong> – Name of the participant (UTF-8) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">SilKit</span><span class="p">::</span><span class="n">ConfigurationError</span></span></span> – if the config has errors </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">SilKit</span><span class="p">::</span><span class="n">SilKitError</span></span></span> – The participant could not be created. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Instance of the communication adapter</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringERKNSt6stringE">
+<span id="_CPPv3N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringERKNSt6stringE"></span><span id="_CPPv2N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringERKNSt6stringE"></span><span id="SilKit::CreateParticipant__std::shared_ptr:SilKit::Config::IParticipantConfiguration:.ssCR.ssCR"></span><span class="target" id="namespace_sil_kit_1a550ff65548287b0d5f3f0987b53d7640"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">CreateParticipant</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Config</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">IParticipantConfiguration</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">participantConfig</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">participantName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">registryUri</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6SilKit12IParticipantE" title="SilKit::IParticipant"><span class="n"><span class="pre">IParticipant</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a participant and join the simulation. </p>
+<p>Become a participant based on the the given configuration options.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>participantConfig</strong> – Configuration of the participant </p></li>
+<li><p><strong>participantName</strong> – Name of the participant (UTF-8) </p></li>
+<li><p><strong>registryUri</strong> – The URI of the registry </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">SilKit</span><span class="p">::</span><span class="n">ConfigurationError</span></span></span> – if the config has errors </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">SilKit</span><span class="p">::</span><span class="n">SilKitError</span></span></span> – The participant could not be created. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Instance of the communication adapter</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="iparticipant-api">
+<span id="sec-iparticipant-api"></span><h2><a class="toc-backref" href="#id2" role="doc-backlink">IParticipant API</a><a class="headerlink" href="#iparticipant-api" title="Permalink to this heading"></a></h2>
+<p>The instantiated <a class="reference internal" href="#_CPPv4N6SilKit12IParticipantE" title="SilKit::IParticipant"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">IParticipant</span></code></a> can then be used to create and access services of the SIL Kit.
+A controller name (the <code class="docutils literal notranslate"><span class="pre">canonicalName</span></code> given in Create*-Calls) must be unique within a controller type, using the same name twice results in
+a <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>.</p>
+<div class="admonition-warning admonition">
+<p class="admonition-title">Warning.</p>
+<p>Services must NOT be created in callbacks. E.g., it is an error to call <code class="docutils literal notranslate"><span class="pre">CreateCanController()</span></code> in a
+<code class="docutils literal notranslate"><span class="pre">CommunicationReadyHandler</span></code> or even <code class="docutils literal notranslate"><span class="pre">SimulationStepHandler</span></code>.</p>
+</div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipantE">
+<span id="_CPPv3N6SilKit12IParticipantE"></span><span id="_CPPv2N6SilKit12IParticipantE"></span><span id="SilKit::IParticipant"></span><span class="target" id="class_sil_kit_1_1_i_participant"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">IParticipant</span></span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipantE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Communication interface to be used by SIL Kit participants. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipantD0Ev">
+<span id="_CPPv3N6SilKit12IParticipantD0Ev"></span><span id="_CPPv2N6SilKit12IParticipantD0Ev"></span><span id="SilKit::IParticipant::~IParticipant"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a76a60140de1e5f33977c72874e3a3a76"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~IParticipant</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipantD0Ev" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant19CreateCanControllerERKNSt6stringERKNSt6stringE">
+<span id="_CPPv3N6SilKit12IParticipant19CreateCanControllerERKNSt6stringERKNSt6stringE"></span><span id="_CPPv2N6SilKit12IParticipant19CreateCanControllerERKNSt6stringERKNSt6stringE"></span><span id="SilKit::IParticipant::CreateCanController__ssCR.ssCR"></span><span class="target" id="class_sil_kit_1_1_i_participant_1adf457a9cecd62cea2fddf10ed7212fc7"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateCanController</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">networkName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Can</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/can.html#_CPPv4N6SilKit8Services3Can14ICanControllerE" title="SilKit::Services::Can::ICanController"><span class="n"><span class="pre">ICanController</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant19CreateCanControllerERKNSt6stringERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a CAN controller at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant24CreateEthernetControllerERKNSt6stringERKNSt6stringE">
+<span id="_CPPv3N6SilKit12IParticipant24CreateEthernetControllerERKNSt6stringERKNSt6stringE"></span><span id="_CPPv2N6SilKit12IParticipant24CreateEthernetControllerERKNSt6stringERKNSt6stringE"></span><span id="SilKit::IParticipant::CreateEthernetController__ssCR.ssCR"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a1dc303d419b6f3f918d11172593de193"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateEthernetController</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">networkName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Ethernet</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/ethernet.html#_CPPv4N6SilKit8Services8Ethernet19IEthernetControllerE" title="SilKit::Services::Ethernet::IEthernetController"><span class="n"><span class="pre">IEthernetController</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant24CreateEthernetControllerERKNSt6stringERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create an Ethernet controller at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant23CreateFlexrayControllerERKNSt6stringERKNSt6stringE">
+<span id="_CPPv3N6SilKit12IParticipant23CreateFlexrayControllerERKNSt6stringERKNSt6stringE"></span><span id="_CPPv2N6SilKit12IParticipant23CreateFlexrayControllerERKNSt6stringERKNSt6stringE"></span><span id="SilKit::IParticipant::CreateFlexrayController__ssCR.ssCR"></span><span class="target" id="class_sil_kit_1_1_i_participant_1aa5819db443266680222e11de458a4dec"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateFlexrayController</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">networkName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Flexray</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/flexray.html#_CPPv4N6SilKit8Services7Flexray18IFlexrayControllerE" title="SilKit::Services::Flexray::IFlexrayController"><span class="n"><span class="pre">IFlexrayController</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant23CreateFlexrayControllerERKNSt6stringERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create an FlexRay controller at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant19CreateLinControllerERKNSt6stringERKNSt6stringE">
+<span id="_CPPv3N6SilKit12IParticipant19CreateLinControllerERKNSt6stringERKNSt6stringE"></span><span id="_CPPv2N6SilKit12IParticipant19CreateLinControllerERKNSt6stringERKNSt6stringE"></span><span id="SilKit::IParticipant::CreateLinController__ssCR.ssCR"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a1c900a7f774d2a37b735f037ae826eef"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateLinController</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">networkName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Lin</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/lin.html#_CPPv4N6SilKit8Services3Lin14ILinControllerE" title="SilKit::Services::Lin::ILinController"><span class="n"><span class="pre">ILinController</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant19CreateLinControllerERKNSt6stringERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a LIN controller at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant19CreateDataPublisherERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecE6size_t">
+<span id="_CPPv3N6SilKit12IParticipant19CreateDataPublisherERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecE6size_t"></span><span id="_CPPv2N6SilKit12IParticipant19CreateDataPublisherERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecE6size_t"></span><span id="SilKit::IParticipant::CreateDataPublisher__ssCR.SilKit::Services::PubSub::PubSubSpecCR.s"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a3e0530130c7ced22e7d9b5c282033b2d"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateDataPublisher</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">PubSub</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/pubsub.html#_CPPv4N6SilKit8Services6PubSub10PubSubSpecE" title="SilKit::Services::PubSub::PubSubSpec"><span class="n"><span class="pre">PubSubSpec</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataSpec</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">history</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">PubSub</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/pubsub.html#_CPPv4N6SilKit8Services6PubSub14IDataPublisherE" title="SilKit::Services::PubSub::IDataPublisher"><span class="n"><span class="pre">IDataPublisher</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant19CreateDataPublisherERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecE6size_t" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a data publisher at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant20CreateDataSubscriberERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecEN8Services6PubSub18DataMessageHandlerE">
+<span id="_CPPv3N6SilKit12IParticipant20CreateDataSubscriberERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecEN8Services6PubSub18DataMessageHandlerE"></span><span id="_CPPv2N6SilKit12IParticipant20CreateDataSubscriberERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecEN8Services6PubSub18DataMessageHandlerE"></span><span id="SilKit::IParticipant::CreateDataSubscriber__ssCR.SilKit::Services::PubSub::PubSubSpecCR.Services::PubSub::DataMessageHandler"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a52d68ca37add868e2f05f1c2ef3ac0d3"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateDataSubscriber</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">PubSub</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/pubsub.html#_CPPv4N6SilKit8Services6PubSub10PubSubSpecE" title="SilKit::Services::PubSub::PubSubSpec"><span class="n"><span class="pre">PubSubSpec</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataSpec</span></span>, <span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">PubSub</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">DataMessageHandler</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dataMessageHandler</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">PubSub</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/pubsub.html#_CPPv4N6SilKit8Services6PubSub15IDataSubscriberE" title="SilKit::Services::PubSub::IDataSubscriber"><span class="n"><span class="pre">IDataSubscriber</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant20CreateDataSubscriberERKNSt6stringERKN6SilKit8Services6PubSub10PubSubSpecEN8Services6PubSub18DataMessageHandlerE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a data subscriber at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant15CreateRpcClientERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc20RpcCallResultHandlerE">
+<span id="_CPPv3N6SilKit12IParticipant15CreateRpcClientERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc20RpcCallResultHandlerE"></span><span id="_CPPv2N6SilKit12IParticipant15CreateRpcClientERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc20RpcCallResultHandlerE"></span><span id="SilKit::IParticipant::CreateRpcClient__ssCR.SilKit::Services::Rpc::RpcSpecCR.Services::Rpc::RpcCallResultHandler"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a84e1c92c4619b210aa1f6369c74b1926"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateRpcClient</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Rpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/rpc.html#_CPPv4N6SilKit8Services3Rpc7RpcSpecE" title="SilKit::Services::Rpc::RpcSpec"><span class="n"><span class="pre">RpcSpec</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataSpec</span></span>, <span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Rpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/rpc.html#_CPPv4N6SilKit8Services3Rpc20RpcCallResultHandlerE" title="SilKit::Services::Rpc::RpcCallResultHandler"><span class="n"><span class="pre">RpcCallResultHandler</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">handler</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Rpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/rpc.html#_CPPv4N6SilKit8Services3Rpc10IRpcClientE" title="SilKit::Services::Rpc::IRpcClient"><span class="n"><span class="pre">IRpcClient</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant15CreateRpcClientERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc20RpcCallResultHandlerE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a Rpc client at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant15CreateRpcServerERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc14RpcCallHandlerE">
+<span id="_CPPv3N6SilKit12IParticipant15CreateRpcServerERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc14RpcCallHandlerE"></span><span id="_CPPv2N6SilKit12IParticipant15CreateRpcServerERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc14RpcCallHandlerE"></span><span id="SilKit::IParticipant::CreateRpcServer__ssCR.SilKit::Services::Rpc::RpcSpecCR.Services::Rpc::RpcCallHandler"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a5144bb0917c6cb0fc9b5eedb8b6f4e9f"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateRpcServer</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">canonicalName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Rpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/rpc.html#_CPPv4N6SilKit8Services3Rpc7RpcSpecE" title="SilKit::Services::Rpc::RpcSpec"><span class="n"><span class="pre">RpcSpec</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataSpec</span></span>, <span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Rpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/rpc.html#_CPPv4N6SilKit8Services3Rpc14RpcCallHandlerE" title="SilKit::Services::Rpc::RpcCallHandler"><span class="n"><span class="pre">RpcCallHandler</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">handler</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Rpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/rpc.html#_CPPv4N6SilKit8Services3Rpc10IRpcServerE" title="SilKit::Services::Rpc::IRpcServer"><span class="n"><span class="pre">IRpcServer</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant15CreateRpcServerERKNSt6stringERKN6SilKit8Services3Rpc7RpcSpecEN8Services3Rpc14RpcCallHandlerE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Create a Rpc server at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant22CreateLifecycleServiceEN8Services13Orchestration22LifecycleConfigurationE">
+<span id="_CPPv3N6SilKit12IParticipant22CreateLifecycleServiceEN8Services13Orchestration22LifecycleConfigurationE"></span><span id="_CPPv2N6SilKit12IParticipant22CreateLifecycleServiceEN8Services13Orchestration22LifecycleConfigurationE"></span><span id="SilKit::IParticipant::CreateLifecycleService__Services::Orchestration::LifecycleConfiguration"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a0e605892dfeda919928f28b95e8c8abb"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateLifecycleService</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Orchestration</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/lifecycle.html#_CPPv4N6SilKit8Services13Orchestration22LifecycleConfigurationE" title="SilKit::Services::Orchestration::LifecycleConfiguration"><span class="n"><span class="pre">LifecycleConfiguration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">startConfiguration</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Orchestration</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/lifecycle.html#_CPPv4N6SilKit8Services13Orchestration17ILifecycleServiceE" title="SilKit::Services::Orchestration::ILifecycleService"><span class="n"><span class="pre">ILifecycleService</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant22CreateLifecycleServiceEN8Services13Orchestration22LifecycleConfigurationE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Return the ILifecycleService at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant19CreateSystemMonitorEv">
+<span id="_CPPv3N6SilKit12IParticipant19CreateSystemMonitorEv"></span><span id="_CPPv2N6SilKit12IParticipant19CreateSystemMonitorEv"></span><span id="SilKit::IParticipant::CreateSystemMonitor"></span><span class="target" id="class_sil_kit_1_1_i_participant_1a5a18e2b72aee6109541626db94625274"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CreateSystemMonitor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Orchestration</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="system-utilities/systemmonitor.html#_CPPv4N6SilKit8Services13Orchestration14ISystemMonitorE" title="SilKit::Services::Orchestration::ISystemMonitor"><span class="n"><span class="pre">ISystemMonitor</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant19CreateSystemMonitorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Return the ISystemMonitor at this SIL Kit participant. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit12IParticipant9GetLoggerEv">
+<span id="_CPPv3N6SilKit12IParticipant9GetLoggerEv"></span><span id="_CPPv2N6SilKit12IParticipant9GetLoggerEv"></span><span id="SilKit::IParticipant::GetLogger"></span><span class="target" id="class_sil_kit_1_1_i_participant_1af852f5873bfb3ec23b0de1d7612e2995"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GetLogger</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">Services</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Logging</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="services/logging.html#_CPPv4N6SilKit8Services7Logging7ILoggerE" title="SilKit::Services::Logging::ILogger"><span class="n"><span class="pre">ILogger</span></span></a><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6SilKit12IParticipant9GetLoggerEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Return the ILogger at this SIL Kit participant. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sil-kit-version">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">SIL Kit Version</a><a class="headerlink" href="#sil-kit-version" title="Permalink to this heading"></a></h2>
+<p>Version information about the currently running SIL Kit instance
+can be queried using the following functions:</p>
+<blockquote>
+<div><dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit7Version5MajorEv">
+<span id="_CPPv3N6SilKit7Version5MajorEv"></span><span id="_CPPv2N6SilKit7Version5MajorEv"></span><span id="SilKit::Version::Major"></span><span class="target" id="namespace_sil_kit_1_1_version_1a1e9ea44bf8965a820e7b0e5ff68ad04b"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Version</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Major</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">uint32_t</span></span><a class="headerlink" href="#_CPPv4N6SilKit7Version5MajorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This release’s major version number. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit7Version5MinorEv">
+<span id="_CPPv3N6SilKit7Version5MinorEv"></span><span id="_CPPv2N6SilKit7Version5MinorEv"></span><span id="SilKit::Version::Minor"></span><span class="target" id="namespace_sil_kit_1_1_version_1ad1517e88e6e92d2bd388bf1155a30249"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Version</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Minor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">uint32_t</span></span><a class="headerlink" href="#_CPPv4N6SilKit7Version5MinorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This release’s minor version number. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit7Version5PatchEv">
+<span id="_CPPv3N6SilKit7Version5PatchEv"></span><span id="_CPPv2N6SilKit7Version5PatchEv"></span><span id="SilKit::Version::Patch"></span><span class="target" id="namespace_sil_kit_1_1_version_1ac56b029a4a76779cdf02f530da1cba20"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Version</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Patch</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">uint32_t</span></span><a class="headerlink" href="#_CPPv4N6SilKit7Version5PatchEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This release’s patch version number. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit7Version6StringEv">
+<span id="_CPPv3N6SilKit7Version6StringEv"></span><span id="_CPPv2N6SilKit7Version6StringEv"></span><span id="SilKit::Version::String"></span><span class="target" id="namespace_sil_kit_1_1_version_1a2c858c3d97cdc43f90bb1fc057a6b750"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Version</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">String</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="p"><span class="pre">*</span></span><a class="headerlink" href="#_CPPv4N6SilKit7Version6StringEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Retrieve the API version identifier “&lt;Major&gt;.&lt;Minor&gt;.&lt;Patch&gt;” of this release. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit7Version11BuildNumberEv">
+<span id="_CPPv3N6SilKit7Version11BuildNumberEv"></span><span id="_CPPv2N6SilKit7Version11BuildNumberEv"></span><span id="SilKit::Version::BuildNumber"></span><span class="target" id="namespace_sil_kit_1_1_version_1a95b5b085053182dd1cdcd436fcafaadd"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Version</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">BuildNumber</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">uint32_t</span></span><a class="headerlink" href="#_CPPv4N6SilKit7Version11BuildNumberEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Retrieve this release’s build number on the master branch. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit7Version13VersionSuffixEv">
+<span id="_CPPv3N6SilKit7Version13VersionSuffixEv"></span><span id="_CPPv2N6SilKit7Version13VersionSuffixEv"></span><span id="SilKit::Version::VersionSuffix"></span><span class="target" id="namespace_sil_kit_1_1_version_1a259789c21b852a4cf9c26439a6ad5024"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Version</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">VersionSuffix</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="p"><span class="pre">*</span></span><a class="headerlink" href="#_CPPv4N6SilKit7Version13VersionSuffixEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Retrieve additional version information of this release. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6SilKit7Version7GitHashEv">
+<span id="_CPPv3N6SilKit7Version7GitHashEv"></span><span id="_CPPv2N6SilKit7Version7GitHashEv"></span><span id="SilKit::Version::GitHash"></span><span class="target" id="namespace_sil_kit_1_1_version_1a1108667a3f478d5bfd8f69b1c5594e42"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">SilKit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Version</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">GitHash</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="p"><span class="pre">*</span></span><a class="headerlink" href="#_CPPv4N6SilKit7Version7GitHashEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Retrieve the full git hash of this release. </p>
+</dd></dl>
+
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="memory-management.html" class="btn btn-neutral float-left" title="Memory Management" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="services/logging.html" class="btn btn-neutral float-right" title="Logging Service API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Vector Informatik GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

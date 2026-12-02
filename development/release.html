@@ -1,0 +1,162 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>!!! Version Bumps and the Changelog &mdash; SIL Kit documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+
+  
+      <script src="../_static/jquery.js"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+      <script src="../_static/doctools.js"></script>
+      <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/version.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+	<a class="icon icon-home" href="../contents.html">
+		SIL Kit
+	</a>
+	
+	<div class="version" id="silkit-version" style="margin-bottom: 0.5em;"></div>
+	<br/>
+	
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">SIL Kit Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-users/users.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/developers.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/simulation.html">Simulation Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/api.html">C/C++ API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos/demos.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities/utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/versioning.html">Semantic Versioning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licenses/license.html">Licenses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/overview.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">SIL Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">!!! Version Bumps and the Changelog</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="version-bumps-and-the-changelog">
+<h1>!!! Version Bumps and the Changelog<a class="headerlink" href="#version-bumps-and-the-changelog" title="Permalink to this heading"></a></h1>
+<p>For maintainers.</p>
+<section id="where-the-version-lives">
+<h2>Where the version lives<a class="headerlink" href="#where-the-version-lives" title="Permalink to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SilKit/include/silkit/capi/SilKitVersionMacros.h</span></code> holds <code class="docutils literal notranslate"><span class="pre">SILKIT_VERSION_MAJOR</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_MINOR</span></code> and <code class="docutils literal notranslate"><span class="pre">_PATCH</span></code>. It is the single source of truth: <code class="docutils literal notranslate"><span class="pre">SilKit/cmake/SilKitVersion.cmake</span></code>
+reads the numbers from it, and the library and the utilities’ Windows resources include it.</p>
+</section>
+<section id="bump-the-version">
+<h2>Bump the version<a class="headerlink" href="#bump-the-version" title="Permalink to this heading"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>SilKit/ci/bump_version.py<span class="w"> </span>--dry-run<span class="w"> </span><span class="m">5</span>.0.9
+python3<span class="w"> </span>SilKit/ci/bump_version.py<span class="w"> </span><span class="m">5</span>.0.9
+</pre></div>
+</div>
+<p>This sets the version in the header, archives <code class="docutils literal notranslate"><span class="pre">latest.md</span></code> as <code class="docutils literal notranslate"><span class="pre">5.0.8.md</span></code>, lists it in
+<code class="docutils literal notranslate"><span class="pre">docs/changelog/overview.rst</span></code> and resets <code class="docutils literal notranslate"><span class="pre">latest.md</span></code> to an empty <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">[5.0.9]</span> <span class="pre">-</span> <span class="pre">UNRELEASED</span></code> stub.
+The archived heading keeps the release date already in <code class="docutils literal notranslate"><span class="pre">latest.md</span></code>, or gets today’s date if it
+still says <code class="docutils literal notranslate"><span class="pre">UNRELEASED</span></code> (<code class="docutils literal notranslate"><span class="pre">--date</span> <span class="pre">YYYY-MM-DD</span></code> overrides either). Review with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>,
+commit as <code class="docutils literal notranslate"><span class="pre">version:</span> <span class="pre">bump</span> <span class="pre">to</span> <span class="pre">X.Y.Z</span></code>, and open a PR to merge the commit to main.</p>
+</section>
+<section id="build-identity">
+<h2>Build identity<a class="headerlink" href="#build-identity" title="Permalink to this heading"></a></h2>
+<p>The git hash, build number and pre-release suffix describe a <em>build</em>. The header only
+carries fallbacks, CMake supplies the real values:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>&lt;build-dir&gt;<span class="w"> </span>-DSILKIT_BUILD_GIT_HASH<span class="o">=</span>&lt;hash&gt;<span class="w"> </span>-DSILKIT_BUILD_NUMBER<span class="o">=</span><span class="m">42</span><span class="w"> </span>-DSILKIT_VERSION_SUFFIX<span class="o">=</span>rc1
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SILKIT_BUILD_GIT_HASH</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">HEAD</span></code>, evaluated at configure time.
+Without git it falls back to <code class="docutils literal notranslate"><span class="pre">UNKNOWN</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SILKIT_BUILD_NUMBER</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> and also fills the Windows <code class="docutils literal notranslate"><span class="pre">FILEVERSION</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SILKIT_VERSION_SUFFIX</span></code> marks a pre-release. It changes <code class="docutils literal notranslate"><span class="pre">SilKit::Version::String()</span></code>
+to <code class="docutils literal notranslate"><span class="pre">5.0.8-rc1</span></code> and the CPack archive names.</p></li>
+</ul>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="build.html"><span class="doc">!!! Getting Started as a SIL Kit Developer</span></a> for build configuration and packaging</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/for-developers/versioning.md</span></code> for what the version numbers promise</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Vector Informatik GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
