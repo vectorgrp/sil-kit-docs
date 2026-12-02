@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 Vector Informatik GmbH
+#
+# SPDX-License-Identifier: MIT
+
+# Builds the Pages site from the docs/* branches (see README.md) and deploys
+# it. vectorgrp/sil-kit pushes those branches and then sends docs-updated;
+# the daily run deletes the previews of closed pull requests.
+#
+# Pull requests and branches other than main only assemble the site and
+# upload it as the github-pages artifact, to inspect. main deploys once the
+# Pages source is "GitHub Actions"; until then it assembles only, too.
+
+name: Pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  repository_dispatch:
+    types: [ docs-updated ]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: read
+
+# Not cancelled: the run left waiting assembles the newest state, so the
+# last deploy wins. One group per ref, so a pull request can't replace a
+# deploy that is waiting.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: vectorgrp/sil-kit
+
+jobs:
+  assemble:
+    name: Assemble the site
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # deleting the previews of closed pull requests
+      pages: read       # whether Pages deploys from Actions yet
+    outputs:
+      deploy: ${{ steps.mode.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Decide whether to deploy
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || echo unknown)"
+          deploy=false
+          if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$build_type" = "workflow" ]; then
+            deploy=true
+          fi
+          echo "Pages builds from: $build_type; ref: $GITHUB_REF; deploy: $deploy"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
+      - name: Test the assembler
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Prune the previews of closed pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            scripts/prune-previews.sh "$SOURCE_REPO"
+          else
+            scripts/prune-previews.sh "$SOURCE_REPO" --dry-run
+          fi
+
+      # A shallow fetch of a pattern that matches nothing fails, without a
+      # message, so ask first: until vectorgrp/sil-kit publishes, there's none.
+      - name: Fetch the docs branches
+        run: |
+          docs_refs="$(git ls-remote --heads origin 'refs/heads/docs/*')"
+          if [ -z "$docs_refs" ]; then
+            echo "no docs/* branches yet"
+          else
+            git fetch --quiet --no-tags --depth=1 origin '+refs/heads/docs/*:refs/remotes/origin/docs/*'
+          fi
+
+      - name: Assemble
+        run: python3 scripts/assemble.py --out _site --legacy-root docs
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site/
+
+  deploy:
+    name: Deploy
+    needs: assemble
+    if: needs.assemble.outputs.deploy == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
