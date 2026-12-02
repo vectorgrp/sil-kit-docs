@@ -126,6 +126,14 @@ class Site(unittest.TestCase):
         self.assertEqual(self.versions(), {"current": None, "root": "", "latest": None,
                                            "versions": [{"name": "main", "path": "main/"}]})
 
+    def test_no_branches_yet_publishes_the_legacy_root(self):
+        legacy = os.path.join(self.tmp.name, "legacy")
+        write(legacy, "index.html", PAGE.format("legacy", "5.0.8"))
+        self.assemble(legacy_root=legacy)
+
+        self.assertEqual(sorted(os.listdir(self.out)), ["index.html", "versions.json"])
+        self.assertEqual(self.versions(), {"current": None, "root": "", "latest": None, "versions": []})
+
     def test_a_release_replaces_the_legacy_root(self):
         self.branch("v5.0.9")
         legacy = os.path.join(self.tmp.name, "legacy")

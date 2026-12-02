@@ -74,8 +74,16 @@ jobs:
             scripts/prune-previews.sh "$SOURCE_REPO" --dry-run
           fi
 
+      # A shallow fetch of a pattern that matches nothing fails, without a
+      # message, so ask first: until vectorgrp/sil-kit publishes, there's none.
       - name: Fetch the docs branches
-        run: git fetch --quiet --no-tags --depth=1 origin '+refs/heads/docs/*:refs/remotes/origin/docs/*'
+        run: |
+          docs_refs="$(git ls-remote --heads origin 'refs/heads/docs/*')"
+          if [ -z "$docs_refs" ]; then
+            echo "no docs/* branches yet"
+          else
+            git fetch --quiet --no-tags --depth=1 origin '+refs/heads/docs/*:refs/remotes/origin/docs/*'
+          fi
 
       - name: Assemble
         run: python3 scripts/assemble.py --out _site --legacy-root docs
