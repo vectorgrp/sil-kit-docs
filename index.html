@@ -1,0 +1,364 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIL Kit Overview &mdash; SIL Kit 5.0.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+
+  
+      <script src="_static/jquery.js"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+      <script src="_static/doctools.js"></script>
+      <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="User Guide" href="for-users/users.html" />
+    <link rel="prev" title="Contents" href="contents.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+	<a class="icon icon-home" href="contents.html">
+		SIL Kit
+	</a>
+	<div class="version" style="margin-bottom: 0.5em;">
+		Version: 5.0.9
+	</div>
+	<br/>
+	
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SIL Kit Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#supported-services">Supported Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#vehicle-networks">Vehicle Networks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fast-vs-accurate-bus-simulation">Fast vs. Accurate Bus Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-the-right-simulation-mode">Choosing the Right Simulation Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#simulation-basics">Simulation Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-productname-ecosystem">The SIL Kit Ecosystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#related-projects">Related Projects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#related-applications">Related Applications</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#guiding-principles">Guiding Principles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#terminology">Terminology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="for-users/users.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="for-developers/developers.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation/simulation.html">Simulation Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/api.html">C/C++ API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="demos/demos.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utilities/utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="for-developers/versioning.html">Semantic Versioning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licenses/license.html">Licenses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog/overview.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="contents.html">SIL Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="contents.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">SIL Kit Overview</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sil-kit-overview">
+<h1>SIL Kit Overview<a class="headerlink" href="#sil-kit-overview" title="Permalink to this heading"></a></h1>
+<p>The SIL Kit is an open source library for connecting Software-in-the-Loop Environments.
+It provides:</p>
+<ul class="simple">
+<li><p>Communication infrastructure for automotive and non-automotive applications</p></li>
+<li><p>Interoperability between any SIL Kit enabled applications</p></li>
+<li><p>Cross platform communication</p></li>
+<li><p>Implemented in C++ w/o platform dependencies</p></li>
+<li><p>Interoperability between Windows, Linux, and other UNIX derivatives</p></li>
+<li><p>Stable API and ABI as well as long-term network layer compatibility</p></li>
+</ul>
+<section id="supported-services">
+<span id="sec-overview-supported-services"></span><h2>Supported Services<a class="headerlink" href="#supported-services" title="Permalink to this heading"></a></h2>
+<p>The SIL Kit supports the following services:</p>
+<ul class="simple">
+<li><p><strong>Vehicle Network Controllers:</strong> <a class="reference internal" href="api/services/can.html#chap-can-service-api"><span class="std std-ref">CAN / CAN FD / CAN XL</span></a>, <a class="reference internal" href="api/services/ethernet.html#chap-ethernet-service-api"><span class="std std-ref">Ethernet</span></a>, <a class="reference internal" href="api/services/flexray.html#chap-flexray-service-api"><span class="std std-ref">FlexRay</span></a>, and <a class="reference internal" href="api/services/lin.html#chap-lin-service-api"><span class="std std-ref">LIN</span></a></p></li>
+<li><p><strong>Data Publish/Subscribe:</strong> topic-based <a class="reference internal" href="api/services/pubsub.html#chap-pubsub-service-api"><span class="std std-ref">publish/subscribe</span></a> mechanism to exchange arbitrary data</p></li>
+<li><p><strong>RPC Servers/Clients:</strong> for dynamic <a class="reference internal" href="api/services/rpc.html#chap-rpc-service-api"><span class="std std-ref">remote procedure execution</span></a></p></li>
+<li><p><strong>Orchestration:</strong> for <a class="reference internal" href="api/services/lifecycle.html#chap-lifecycle-service-api"><span class="std std-ref">lifecycle</span></a> and <a class="reference internal" href="api/services/timesync.html#chap-timesync-service-api"><span class="std std-ref">time synchronization</span></a> control</p></li>
+<li><p><strong>Logging:</strong> for <a class="reference internal" href="api/services/logging.html#chap-logging-service-api"><span class="std std-ref">logging</span></a> messages into a file, standard output, or to other participants</p></li>
+<li><p><strong>Custom Network Simulator:</strong> takes control over the message flow to simulate network details</p></li>
+</ul>
+</section>
+<section id="vehicle-networks">
+<h2>Vehicle Networks<a class="headerlink" href="#vehicle-networks" title="Permalink to this heading"></a></h2>
+<p>The SIL Kit provides means to simulate CAN / CAN FD / CAN XL, Ethernet, FlexRay, and LIN networks.
+Vehicle networks are accessed through their corresponding services (for example, a CAN controller).</p>
+<section id="fast-vs-accurate-bus-simulation">
+<h3>Fast vs. Accurate Bus Simulation<a class="headerlink" href="#fast-vs-accurate-bus-simulation" title="Permalink to this heading"></a></h3>
+<p>For all supported bus systems, SIL Kit distinguishes between two simulation modes:</p>
+<ul class="simple">
+<li><p><strong>Fast bus</strong> - Lightweight communication with idealized behavior.
+Communication is functional and timing effects are simplified (e.g., no modeled delay or bandwidth limits).
+This is the default simulation mode.
+Here, SIL Kit deliberately avoids imposing restrictions on bus protocols.
+This enables user applications to freely determine the desired level of detail for vehicle network simulations.
+For example, SIL Kit will not prevent the injection of faulty frames.</p></li>
+<li><p><strong>Accurate bus</strong> - a more detailed bus behavior. It is modeled by integrating a Network Simulator, which
+can apply realistic timing and protocol effects, e.g., sending delays, bandwidth limits, and frame validation.
+The Network Simulator is not part of SIL Kit itself.
+The <a class="reference internal" href="api/netsim.html#chap-custom-netsim"><span class="std std-ref">Custom Network Simulator</span></a> chapter describes how to implement a custom Network Simulator and integrate it with SIL Kit.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Because of its sensitivity regarding time, <strong>FlexRay</strong> is only available with the <strong>Accurate bus</strong> and thus requires a Network Simulator.</p>
+</div>
+<p>The service interfaces are the same for fast bus and accurate bus simulation.
+As a result, an application that works in the fast bus use case also works when switching to accurate bus simulation.
+The <a class="reference internal" href="api/api.html#sec-api-services"><span class="std std-ref">Services</span></a> section describes how to configure and use the vehicle network services (valid for both modes).</p>
+</section>
+<section id="choosing-the-right-simulation-mode">
+<h3>Choosing the Right Simulation Mode<a class="headerlink" href="#choosing-the-right-simulation-mode" title="Permalink to this heading"></a></h3>
+<p>As a practical default, start with fast bus unless the need for detailed network simulation is clear.
+Switch to accurate bus when timing fidelity or protocol-level effects are required.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Vehicle network overview</span><a class="headerlink" href="#id1" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Bus system</p></th>
+<th class="head"><p>Fast bus</p></th>
+<th class="head"><p>Accurate bus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CAN</p></td>
+<td><p>High execution speed and functional tests.</p></td>
+<td><p>Required for arbitration effects, delay behavior, and payload validation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ethernet</p></td>
+<td><p>Service-oriented and high-throughput functional traffic patterns.</p></td>
+<td><p>Required for switching behavior, buffering effects, and bandwidth contention.</p></td>
+</tr>
+<tr class="row-even"><td><p>FlexRay</p></td>
+<td><p>Not available. FlexRay requires accurate bus simulation.</p></td>
+<td><p>Strict requirement.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LIN</p></td>
+<td><p>Simple and fast functional integration for body/control style scenarios.</p></td>
+<td><p>Required for schedule timing, bus delay modeling, and payload constraints.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="simulation-basics">
+<h2>Simulation Basics<a class="headerlink" href="#simulation-basics" title="Permalink to this heading"></a></h2>
+<p>Every simulation setup comprises several components.
+The <a class="reference internal" href="utilities/utilities.html#sec-util-registry"><span class="std std-ref">SIL Kit Registry</span></a> establishes connections between participants in a simulation.
+The SIL Kit Registry process is required and must be started as a first step.
+It acts as a connection broker between the actual simulation participants.</p>
+<p>One or more <a class="reference internal" href="api/participant.html"><span class="doc">participants</span></a> take care of the actual simulation logic and communicate via built-in <a class="reference internal" href="#sec-overview-supported-services"><span class="std std-ref">services</span></a>.
+SIL Kit supports common vehicle networks (CAN / CAN FD / CAN XL, Ethernet, FlexRay, LIN), data messages for application specific communication in a publish / subscribe pattern, and Remote Procedure Calls (RPC).
+The participant and its services are created by the client application using the SIL Kit <a class="reference internal" href="api/api.html"><span class="doc">API</span></a>.</p>
+<p>To manage a group of participants in a simulation, SIL Kit participants can coordinate their startup behavior.
+For example, participants may wait before starting until a given set of required participants have joined the simulation.
+Furthermore, SIL Kit participants can use a virtual simulation time that is synchronized with other participants.</p>
+<p>While participants are first configured in the SIL Kit API by the developer, they can be reconfigured by the user by providing a YAML-based participant configuration file when starting the participant.
+A similar configuration file is available for the SIL Kit Registry as well.</p>
+<ul class="simple">
+<li><p>To get started operating/orchestrating a SIL Kit simulation, see the <a class="reference internal" href="for-users/users.html"><span class="doc">User Guide</span></a>.</p></li>
+<li><p>To get started developing with the SIL Kit, see the <a class="reference internal" href="for-developers/developers.html"><span class="doc">Developer Guide</span></a>.</p></li>
+</ul>
+</section>
+<section id="the-productname-ecosystem">
+<span id="sec-overview-ecosystem"></span><h2>The SIL Kit Ecosystem<a class="headerlink" href="#the-productname-ecosystem" title="Permalink to this heading"></a></h2>
+<section id="related-projects">
+<h3>Related Projects<a class="headerlink" href="#related-projects" title="Permalink to this heading"></a></h3>
+<p>One of the design goals of the SIL Kit is to easily connect different third-party tools,
+such as emulators, virtual machines and simulation tools.</p>
+<p>The SIL Kit ecosystem comprises the following turn-key solutions:</p>
+<ul class="simple">
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-adapters-qemu">SIL Kit Adapter for QEMU</a>
+integrates with QEMU to support co-simulation with emulated targets.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-adapters-tap">SIL Kit Adapter for TAP devices</a>
+project provides first-class support for TAP devices of the host operating system.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-adapters-vcan">SIL Kit Adapter for virtual CAN</a>
+can be used to attach a virtual CAN (Controller Area Network) interface (SocketCAN) to a SIL Kit CAN bus.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-adapters-generic-linux-io">SIL Kit Adapter for Generic Linux IO</a>
+allows attaching SIL Kit to a generic Linux IO device, such as character devices or GPIOs.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-fmu-importer">SIL Kit FMU Importer</a>
+can import Functional Mockup Units (FMUs) as SIL Kit participants.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-adapters-byte-stream-socket">SIL Kit Adapter for Byte Stream Socket</a>
+can be used to bridge any socket and transmit the content between it using SIL Kit Topics.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-adapters-veipc">SIL Kit Adapter veIPC</a>
+allows attaching SIL Kit to a socket provided by the Vector MICROSAR Adaptive veIPC (Vector Module for Interprocessor Communication) component.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/vectorgrp/sil-kit-android-bridge">SIL Kit Android Bridge</a>
+lets SIL Kit participants read and write vehicle properties of an Android Automotive system.</p></li>
+</ul>
+</section>
+<section id="related-applications">
+<h3>Related Applications<a class="headerlink" href="#related-applications" title="Permalink to this heading"></a></h3>
+<p>The SIL Kit ecosystem also offers the following desktop applications:</p>
+<ul class="simple">
+<li><p>The <a class="reference external" href="https://www.vector.com/SIL-Kit-Dashboard/">SIL Kit Dashboard</a>  collects, persists
+and displays information from different SIL Kit systems.</p></li>
+</ul>
+</section>
+</section>
+<section id="guiding-principles">
+<span id="sec-overview-guiding-principles"></span><h2>Guiding Principles<a class="headerlink" href="#guiding-principles" title="Permalink to this heading"></a></h2>
+<p>SIL Kit follows a few fundamental principles:</p>
+<ul class="simple">
+<li><p><strong>Local view:</strong> Participants do not require knowledge about the overall system setup or other participants.
+Communication between participants is made possible by using a common bus network or topic name.</p></li>
+<li><p><strong>Distributed simulation:</strong> Communication between participants is based on peer-to-peer connections.
+There is no central simulation participant that handles the distribution of messages or controls the virtual time.</p></li>
+<li><p><strong>Stability:</strong> SIL Kit has a stable network layer and provides API and ABI guarantees.
+This means that participants of different versions can partake in the same simulation.
+Further, the SIL Kit library can be updated to newer versions without having to adapt or recompile already existing SIL Kit applications.</p></li>
+<li><p><strong>Reconfigurability:</strong> Users should be able to provide a configuration file to the SIL Kit application to change its behavior (e.g., configure logging or change the network a bus controller connects to).</p></li>
+</ul>
+</section>
+<section id="terminology">
+<span id="sec-overview-terminology"></span><h2>Terminology<a class="headerlink" href="#terminology" title="Permalink to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>(Distributed) Simulation Setup</p></td>
+<td><p>A simulation setup consists of interconnected participants and a SIL Kit registry instance.
+The participants and the registry can be distributed in a network or running on the same host.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/participant.html"><span class="doc">(Simulation) Participant</span></a></p></td>
+<td><p>A participant is a communication node in the distributed simulation that provides access to the SIL Kit services.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/api.html#sec-api-services"><span class="std std-ref">Services</span></a></p></td>
+<td><p>Participants interact with each other through the means of services.
+These can be communication services, e.g., a <a class="reference internal" href="api/services/can.html"><span class="doc">CAN Controller</span></a> and orchestration services, such as the Lifecycle Service, Time Synchronization Service, and the Logging Service.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="configuration/configuration.html"><span class="doc">Configuration</span></a></p></td>
+<td><p>The optional participant configuration file allows easy configuration of a participant and its interconnection within the simulation.
+It can be used to change a participant’s behavior without recompiling its sources.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Registry</p></td>
+<td><p>The registry is a central process that enables participant discovery in a distributed simulation.
+An instance of the registry is required for coordination, either as a standalone process (see <a class="reference internal" href="utilities/utilities.html#sec-util-registry"><span class="std std-ref">sil-kit-registry</span></a>) or created programmatically.</p></td>
+</tr>
+<tr class="row-even"><td><p>Registry URI</p></td>
+<td><p>The registry’s URI specifies where the registry can be reached.
+It defaults to <code class="docutils literal notranslate"><span class="pre">silkit://localhost:8500</span></code>, that is, the registry is reachable via TCP/IP on the ‘localhost’ on port 8500.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="configuration/middleware-configuration.html"><span class="doc">Middleware</span></a></p></td>
+<td><p>The concrete distributed communication implementation.
+That is, the software layer implementing the distributed message passing mechanism.</p></td>
+</tr>
+<tr class="row-even"><td><p>Network Connection</p></td>
+<td><p>All participants in a SIL Kit simulation communicate through peer-to-peer connections.
+By default, participants try to establish a connection via Unix Domain Sockets or TCP/IP.
+If none of these work, they try to communicate by using the SIL Kit Registry as a proxy.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="simulation/simulation.html#sec-sim-synchronization"><span class="std std-ref">(Virtual) Simulation Time</span></a></p></td>
+<td><p>Participants can opt to use a virtual simulation time that is synchronized with other participants.</p></td>
+</tr>
+<tr class="row-even"><td><p>Required participant</p></td>
+<td><p>A participant that is required for a successful simulation.
+All required participants impact the system state (see <a class="reference internal" href="simulation/simulation.html#sec-sim-lifecycle-syncparticipants"><span class="std std-ref">Lifecycle Coordination Between Participants</span></a>).
+Required participants are defined by the <a class="reference internal" href="utilities/utilities.html#sec-util-system-controller"><span class="std std-ref">System Controller Utility</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Coordinated participant</p></td>
+<td><p>Participants can opt to synchronize their lifecycle state with other participants.
+Coordinated participants are subject to the state of all required participants.</p></td>
+</tr>
+<tr class="row-even"><td><p>Autonomous participant</p></td>
+<td><p>Participants can opt to make their participant state known to others but to ignore the system state.
+Autonomous participants are not stopped by the system state and therefore must be stopped manually.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="further-reading">
+<h2>Further Reading<a class="headerlink" href="#further-reading" title="Permalink to this heading"></a></h2>
+<p>More real-world examples involving time synchronization and simulated automotive networks can be found in the <a class="reference internal" href="api/api.html"><span class="doc">API sections</span></a>.
+Also, studying the source code of the bundled <a class="reference internal" href="demos/demos.html"><span class="doc">demo applications</span></a> is a good start.
+The simulation lifecycle and supported simulation time synchronization are discussed in <a class="reference internal" href="simulation/simulation.html"><span class="doc">Simulation Concepts</span></a>.
+Additionally, <a class="reference internal" href="configuration/configuration.html"><span class="doc">Configuration</span></a> describes how the participant configuration file can be used to change the behavior of participants.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="contents.html" class="btn btn-neutral float-left" title="Contents" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="for-users/users.html" class="btn btn-neutral float-right" title="User Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Vector Informatik GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
