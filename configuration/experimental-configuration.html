@@ -1,0 +1,542 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experimental Configuration &mdash; SIL Kit 5.0.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+
+  
+      <script src="../_static/jquery.js"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+      <script src="../_static/doctools.js"></script>
+      <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Utilities" href="../utilities/utilities.html" />
+    <link rel="prev" title="Middleware Configuration" href="middleware-configuration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+	<a class="icon icon-home" href="contents.html">
+		SIL Kit
+	</a>
+	<div class="version" style="margin-bottom: 0.5em;">
+		Version: 5.0.9
+	</div>
+	<br/>
+	
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">SIL Kit Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-users/users.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/developers.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/simulation.html">Simulation Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/api.html">C/C++ API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos/demos.html">Demos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="configuration.html">Configuration</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="configuration.html#the-participant-configuration-file">The Participant Configuration File</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#overview">Overview</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="configuration.html#configuration-options">Configuration Options</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="services-configuration.html">Communication Services (CAN, LIN, FlexRay, Ethernet, Data, RPC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="includes-configuration.html">Includes Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="logging-configuration.html">Logging Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="healthcheck-configuration.html">HealthCheck Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tracing-configuration.html">Tracing and Replay Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="extension-configuration.html">Extensions Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware-configuration.html">Middleware Configuration</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Experimental Configuration</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#timesynchronization">TimeSynchronization</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#usereceivebufferpool">UseReceiveBufferPool</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#metrics-for-participants">Metrics for participants</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#metrics-for-the-registry">Metrics for the registry</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="configuration.html#the-registry-configuration-file">The Registry Configuration File</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#subsec-registry-config-overview">Overview</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="configuration.html#subsec-registry-config-options">Configuration Options</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="logging-configuration.html">Logging Configuration</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Experimental Configuration</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#timesynchronization">TimeSynchronization</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#usereceivebufferpool">UseReceiveBufferPool</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#metrics-for-participants">Metrics for participants</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#metrics-for-the-registry">Metrics for the registry</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="configuration.html#api-and-data-type-reference">API and Data Type Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities/utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/versioning.html">Semantic Versioning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licenses/license.html">Licenses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/overview.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">SIL Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="configuration.html">Configuration</a></li>
+      <li class="breadcrumb-item active">Experimental Configuration</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="experimental-configuration">
+<span id="sec-cfg-participant-experimental"></span><h1>Experimental Configuration<a class="headerlink" href="#experimental-configuration" title="Permalink to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id7">Overview</a></p></li>
+<li><p><a class="reference internal" href="#timesynchronization" id="id8">TimeSynchronization</a></p></li>
+<li><p><a class="reference internal" href="#usereceivebufferpool" id="id9">UseReceiveBufferPool</a></p></li>
+<li><p><a class="reference internal" href="#metrics-for-participants" id="id10">Metrics for participants</a></p>
+<ul>
+<li><p><a class="reference internal" href="#available-metrics" id="id11">Available Metrics</a></p></li>
+<li><p><a class="reference internal" href="#metric-value-encoding" id="id12">Metric Value Encoding</a></p></li>
+<li><p><a class="reference internal" href="#example-json-output" id="id13">Example JSON Output</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#metrics-for-the-registry" id="id14">Metrics for the registry</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Permalink to this heading"></a></h2>
+<p>This section includes experimental configuration fields.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The features available through the experimental section might be changed or removed in future versions of the SIL Kit.</p>
+</div>
+</section>
+<section id="timesynchronization">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">TimeSynchronization</a><a class="headerlink" href="#timesynchronization" title="Permalink to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Experimental</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">TimeSynchronization</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">AnimationFactor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">        </span><span class="nt">EnableMessageAggregation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Off</span>
+<span class="w">        </span><span class="nt">DynamicSimulationStep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 26 </span><span class="caption-text">TimeSynchronization Configuration</span><a class="headerlink" href="#id1" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property Name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DynamicSimulationStep</p></td>
+<td><p>Controls <em>dynamic simulation step sizes</em>. When enabled, each simulation step of this participant
+is shortened (“aligned”) to the minimal step duration among all synchronized participants,
+instead of always advancing by this participant’s own configured step size.
+The virtual time therefore stops at the earliest next time point of any participant, which lets
+participants with coarse step sizes still observe events produced by participants with finer steps.</p>
+<p>This is a tri-state option. Its three states have distinct meanings:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Request dynamic stepping for the whole simulation: enable it locally <strong>and</strong> advertise the
+request to all peers, so participants that do not opt out follow. This is the typical
+setting for a driving participant such as a network simulator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Hard opt-out: never enable dynamic stepping, even if a peer requests it. This participant
+always advances by its own configured step size.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>(absent, the default)</em></p></td>
+<td><p>Follow the network: enable dynamic stepping if and only if at least one peer advertises the
+request; otherwise behave as before and advance by the participant’s own step size.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A typical setup uses <code class="docutils literal notranslate"><span class="pre">true</span></code> on a single driving participant (e.g. a network simulator) and
+leaves the key unset on all others, so they follow automatically. When a participant is enabled
+this way by a remote request, it emits an <code class="docutils literal notranslate"><span class="pre">Info</span></code> log message stating that dynamic stepping was
+enabled remotely and how to opt out (set <code class="docutils literal notranslate"><span class="pre">DynamicSimulationStep</span></code> to <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>AnimationFactor</p></td>
+<td><p>This value affects SIL Kit simulations where a time synchronization service is used.
+When this value is set, the virtual time is coupled to the local wall clock of the underlying system, scaled down by the given factor.
+E.g., a value of 1.0 means direct coupling to the wall clock.
+A value of 2.0 means that the virtual time runs <strong>twice as slow</strong> as the local wall clock.
+Accordingly, a value of 0.5 will cause the virtual time to run <strong>twice as fast</strong>.
+When omitting the value or setting it to zero, no coupling to the wall clock takes place.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on the simulation step size, the chosen animation factor and the computational load per simulation step, it might not be possible to couple the virtual time to the wall clock with the desired factor.</p>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>EnableMessageAggregation</p></td>
+<td><p>Enable the aggregation of messages in SIL Kit simulations with time synchronization.
+Valid options are <em>On</em>, <em>Auto</em> and <em>Off</em>.
+If option <em>Auto</em> is chosen, the aggregation is enabled only for the case of synchronous simulation step handlers.
+If option <em>On</em> is chosen, the aggregation is enabled for both synchronous and asynchronous simulation step handlers.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Option <em>Auto</em> can be chosen without any concerns.
+In the case of option <em>On</em>, however, it is necessary to verify that the transmission of messages within a time step does not depend on incoming messages from other participants.
+In this case, the time step will not be terminated and the communication will block.</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="usereceivebufferpool">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">UseReceiveBufferPool</a><a class="headerlink" href="#usereceivebufferpool" title="Permalink to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Experimental</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">UseReceiveBufferPool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 27 </span><span class="caption-text">Receive Buffer Pool Configuration</span><a class="headerlink" href="#id2" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property Name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UseReceiveBufferPool</p></td>
+<td><p>Reuse the buffers that received messages are read into. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
+<p>Payloads passed to message handlers, for example <code class="docutils literal notranslate"><span class="pre">DataMessageEvent::data</span></code>, are only valid until
+the handler returns. With the pool enabled, a payload that is used after its handler returned
+silently reads the bytes of a later message. Setting this option to <code class="docutils literal notranslate"><span class="pre">false</span></code> allocates a fresh
+buffer per received message instead, so such a use becomes a use-after-free, which crashes more
+reliably and is reported by memory checkers such as AddressSanitizer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option is intended for diagnosing payload lifetime issues and costs one allocation per
+received message. When it is disabled, the participant logs this at <code class="docutils literal notranslate"><span class="pre">Info</span></code> level.</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="metrics-for-participants">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Metrics for participants</a><a class="headerlink" href="#metrics-for-participants" title="Permalink to this heading"></a></h2>
+<p>Each participant supports collecting static attributes of a simulation and
+runtime performance metrics.
+They are collected and distributed to the configured sinks at the given update interval.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Experimental</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Metrics</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">Sinks</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SomeSink1</span>
+<span class="w">          </span><span class="nt">Type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Remote</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 28 </span><span class="caption-text">Participant Metrics Configuration</span><a class="headerlink" href="#id3" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property Name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sinks</p></td>
+<td><p>A list of named metric sinks. They can be of type <code class="docutils literal notranslate"><span class="pre">JsonFile</span></code> or <code class="docutils literal notranslate"><span class="pre">Remote</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>updateInterval</p></td>
+<td><p>The time between sending batches of metrics to the registry in seconds.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="available-metrics">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Available Metrics</a><a class="headerlink" href="#available-metrics" title="Permalink to this heading"></a></h3>
+<p>Metric names use <code class="docutils literal notranslate"><span class="pre">/</span></code> as a hierarchy separator.
+Some metrics contain runtime-specific path elements such as the simulation name or the
+name of a connected peer participant.</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 29 </span><span class="caption-text">Available Participant Metrics</span><a class="headerlink" href="#id4" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 15.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/System/OperatingSystem</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Operating system reported by the participant host.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/System/Hostname</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Host name of the participant host.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/System/PageSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Memory page size reported by the participant host.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/System/ProcessorCount</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Number of processors reported by the participant host.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/System/ProcessorArchitecture</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Processor architecture reported by the participant host.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/System/PhysicalMemory</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Total physical memory of the participant host.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/Process/Executable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Path of the running participant executable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/Process/Username</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>User name under which the participant process runs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SilKit/Participant/JsonConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>Participant configuration serialized as JSON.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TcpAcceptors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STRING_LIST</span></code></p></td>
+<td><p>TCP endpoints on which the participant accepts connections.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LocalAcceptors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STRING_LIST</span></code></p></td>
+<td><p>Local domain socket endpoints on which the participant accepts connections.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;participantName&gt;/LocalEndpoint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STRING_LIST</span></code></p></td>
+<td><p>Local endpoint addresses used for the connection to the peer participant.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;participantName&gt;/RemoteEndpoint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STRING_LIST</span></code></p></td>
+<td><p>Remote endpoint addresses used for the connection to the peer participant.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;remoteParticipant&gt;/tx_bytes/[bytes]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COUNTER</span></code></p></td>
+<td><p>Total number of transmitted bytes for the peer connection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;remoteParticipant&gt;/tx_packets/[count]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COUNTER</span></code></p></td>
+<td><p>Total number of transmitted packets for the peer connection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;remoteParticipant&gt;/tx_bandwidth/[Bps]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATISTIC</span></code></p></td>
+<td><p>Statistics over transmitted payload sizes, labeled in bytes per second.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;remoteParticipant&gt;/rx_bytes/[bytes]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COUNTER</span></code></p></td>
+<td><p>Total number of received bytes for the peer connection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;remoteParticipant&gt;/rx_packets/[count]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COUNTER</span></code></p></td>
+<td><p>Total number of received packets for the peer connection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;remoteParticipant&gt;/tx_queue_size/[count]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATISTIC</span></code></p></td>
+<td><p>Statistics over the transmit queue size for the peer connection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Peer/&lt;simulationName&gt;/&lt;remoteParticipant&gt;/rx_bandwidth/[Bps]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATISTIC</span></code></p></td>
+<td><p>Statistics over received payload sizes, labeled in bytes per second.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SimStepCount</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COUNTER</span></code></p></td>
+<td><p>Number of completed simulation steps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SimStep/execution_duration/[s]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATISTIC</span></code></p></td>
+<td><p>Statistics over simulation step handler execution time in seconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SimStep/completion_duration/[s]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATISTIC</span></code></p></td>
+<td><p>Statistics over asynchronous simulation step completion time in seconds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SimStep/waiting_duration/[s]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATISTIC</span></code></p></td>
+<td><p>Statistics over waiting time between simulation steps in seconds.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="metric-value-encoding">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Metric Value Encoding</a><a class="headerlink" href="#metric-value-encoding" title="Permalink to this heading"></a></h3>
+<p>The metric kind determines the format of the metric value:</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 30 </span><span class="caption-text">Metric Value Encoding</span><a class="headerlink" href="#id5" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Value format</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTER</span></code></p></td>
+<td><p>A single integer value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STATISTIC</span></code></p></td>
+<td><p>A JSON array <code class="docutils literal notranslate"><span class="pre">[mean,</span> <span class="pre">stddev,</span> <span class="pre">min,</span> <span class="pre">max]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STRING_LIST</span></code></p></td>
+<td><p>A JSON array of strings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ATTRIBUTE</span></code></p></td>
+<td><p>A string value.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-json-output">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Example JSON Output</a><a class="headerlink" href="#example-json-output" title="Permalink to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">JsonFile</span></code> sink writes one JSON object per line.
+Each object contains the timestamp in nanoseconds (<code class="docutils literal notranslate"><span class="pre">ts</span></code>), the participant name (<code class="docutils literal notranslate"><span class="pre">pn</span></code>),
+the metric name (<code class="docutils literal notranslate"><span class="pre">mn</span></code>), the metric kind (<code class="docutils literal notranslate"><span class="pre">mk</span></code>), and the metric value (<code class="docutils literal notranslate"><span class="pre">mv</span></code>).</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;ts&quot;</span><span class="p">:</span><span class="mi">1716200000000000000</span><span class="p">,</span><span class="nt">&quot;pn&quot;</span><span class="p">:</span><span class="s2">&quot;Participant1&quot;</span><span class="p">,</span><span class="nt">&quot;mn&quot;</span><span class="p">:</span><span class="s2">&quot;SimStepCount&quot;</span><span class="p">,</span><span class="nt">&quot;mk&quot;</span><span class="p">:</span><span class="s2">&quot;COUNTER&quot;</span><span class="p">,</span><span class="nt">&quot;mv&quot;</span><span class="p">:</span><span class="mi">42</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">&quot;ts&quot;</span><span class="p">:</span><span class="mi">1716200000000100000</span><span class="p">,</span><span class="nt">&quot;pn&quot;</span><span class="p">:</span><span class="s2">&quot;Participant1&quot;</span><span class="p">,</span><span class="nt">&quot;mn&quot;</span><span class="p">:</span><span class="s2">&quot;SimStep/execution_duration/[s]&quot;</span><span class="p">,</span><span class="nt">&quot;mk&quot;</span><span class="p">:</span><span class="s2">&quot;STATISTIC&quot;</span><span class="p">,</span><span class="nt">&quot;mv&quot;</span><span class="p">:[</span><span class="mf">0.0017</span><span class="p">,</span><span class="mf">0.0004</span><span class="p">,</span><span class="mf">0.0012</span><span class="p">,</span><span class="mf">0.0025</span><span class="p">]}</span>
+<span class="p">{</span><span class="nt">&quot;ts&quot;</span><span class="p">:</span><span class="mi">1716200000000200000</span><span class="p">,</span><span class="nt">&quot;pn&quot;</span><span class="p">:</span><span class="s2">&quot;Participant1&quot;</span><span class="p">,</span><span class="nt">&quot;mn&quot;</span><span class="p">:</span><span class="s2">&quot;Peer/Sim1/Participant2/tx_bytes/[bytes]&quot;</span><span class="p">,</span><span class="nt">&quot;mk&quot;</span><span class="p">:</span><span class="s2">&quot;COUNTER&quot;</span><span class="p">,</span><span class="nt">&quot;mv&quot;</span><span class="p">:</span><span class="mi">32768</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">&quot;ts&quot;</span><span class="p">:</span><span class="mi">1716200000000300000</span><span class="p">,</span><span class="nt">&quot;pn&quot;</span><span class="p">:</span><span class="s2">&quot;Participant1&quot;</span><span class="p">,</span><span class="nt">&quot;mn&quot;</span><span class="p">:</span><span class="s2">&quot;Peer/Sim1/Participant2/RemoteEndpoint&quot;</span><span class="p">,</span><span class="nt">&quot;mk&quot;</span><span class="p">:</span><span class="s2">&quot;STRING_LIST&quot;</span><span class="p">,</span><span class="nt">&quot;mv&quot;</span><span class="p">:[</span><span class="s2">&quot;tcp://10.0.0.2:8500&quot;</span><span class="p">]}</span>
+</pre></div>
+</div>
+<p>The exact set of emitted metrics depends on which SIL Kit services are used and which peer
+connections are established during the simulation run.</p>
+</section>
+</section>
+<section id="metrics-for-the-registry">
+<span id="sec-cfg-registry-experimental"></span><h2><a class="toc-backref" href="#id14" role="doc-backlink">Metrics for the registry</a><a class="headerlink" href="#metrics-for-the-registry" title="Permalink to this heading"></a></h2>
+<p>The registry configuration supports collecting metrics from remote participants
+and forwarding the collected data to the SIL Kit Dashboard for further
+analysis and visualization.
+Refer to the documentation of the <a class="reference external" href="https://vector.com/sil-kit-dashboard">SIL Kit Dashboard</a> for further instructions.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Experimental</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Metrics</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">CollectFromRemote</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 31 </span><span class="caption-text">Registry Metrics Configuration</span><a class="headerlink" href="#id6" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property Name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CollectFromRemote</p></td>
+<td><p>Collect metrics from all connected participants. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="middleware-configuration.html" class="btn btn-neutral float-left" title="Middleware Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../utilities/utilities.html" class="btn btn-neutral float-right" title="Utilities" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Vector Informatik GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
