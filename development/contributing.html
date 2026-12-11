@@ -1,0 +1,219 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Definition of Done and Reviewing &mdash; SIL Kit documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+
+  
+      <script src="../_static/jquery.js"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+      <script src="../_static/doctools.js"></script>
+      <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/version.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Version Bumps and the Changelog" href="release.html" />
+    <link rel="prev" title="C++ Style" href="style.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+	<a class="icon icon-home" href="../contents.html">
+		SIL Kit
+	</a>
+	
+	<div class="version" id="silkit-version" style="margin-bottom: 0.5em;"></div>
+	<br/>
+	
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">SIL Kit Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-users/users.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../for-developers/developers.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../for-developers/developers.html#getting-the-productname">Getting the SIL Kit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for-developers/developers.html#architecture">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for-developers/developers.html#prerequisites-for-compilation">Prerequisites for Compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for-developers/developers.html#writing-your-first-productname-application">Writing your first SIL Kit application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for-developers/developers.html#platform-support">Platform support</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../for-developers/developers.html#working-on-the-productname-itself">Working on the SIL Kit itself</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="build.html">Getting Started as a SIL Kit Developer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="build-and-test.html">Building and Testing SIL Kit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stability.html">Stability Guarantees</a></li>
+<li class="toctree-l3"><a class="reference internal" href="style.html">C++ Style</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Definition of Done and Reviewing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#definition-of-done">Definition of done</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-a-participant-configuration-option">Adding a participant-configuration option</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#git">Git</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reviewing">Reviewing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="release.html">Version Bumps and the Changelog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rst-help.html">How to write reStructuredText?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/simulation.html">Simulation Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/api.html">C/C++ API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos/demos.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities/utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/versioning.html">Semantic Versioning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licenses/license.html">Licenses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/overview.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">SIL Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../for-developers/developers.html">Developer Guide</a></li>
+      <li class="breadcrumb-item active">Definition of Done and Reviewing</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="definition-of-done-and-reviewing">
+<h1>Definition of Done and Reviewing<a class="headerlink" href="#definition-of-done-and-reviewing" title="Permalink to this heading"></a></h1>
+<p>For people changing SIL Kit itself.</p>
+<section id="definition-of-done">
+<h2>Definition of done<a class="headerlink" href="#definition-of-done" title="Permalink to this heading"></a></h2>
+<ul>
+<li><p><strong>Tests first</strong>: <code class="docutils literal notranslate"><span class="pre">Test_*</span></code>, plus <code class="docutils literal notranslate"><span class="pre">ITest_*</span></code> for features; backward-compatibility coverage when the wire protocol
+or the configuration changes. See <a class="reference internal" href="build-and-test.html"><span class="std std-doc">Building and Testing SIL Kit</span></a>.</p></li>
+<li><p><strong>Docs for every user-visible surface</strong>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Surface</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Public API</p></td>
+<td><p>Doxygen in the public header (Doxygen reads only <code class="docutils literal notranslate"><span class="pre">SilKit/include/silkit</span></code>), plus the <code class="docutils literal notranslate"><span class="pre">docs/api/**</span></code> page and its C-API mirror</p></td>
+</tr>
+<tr class="row-odd"><td><p>Configuration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/configuration/*-configuration.rst</span></code>; a new root node also needs the outline, the Overview table and the toctree in <code class="docutils literal notranslate"><span class="pre">configuration.rst</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Command line of a utility</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/utilities/utilities.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/man/</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>A new <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file joins a toctree or is marked <code class="docutils literal notranslate"><span class="pre">:orphan:</span></code>.</p>
+</li>
+<li><p><strong>Docs build</strong>: CI builds the docs with warnings as errors when a pull request touches <code class="docutils literal notranslate"><span class="pre">docs/**</span></code> or
+<code class="docutils literal notranslate"><span class="pre">SilKit/include/silkit/**</span></code>, so a page still referring to a renamed public symbol fails there. The code samples
+under <code class="docutils literal notranslate"><span class="pre">docs/code-samples/</span></code> are not compiled; build the one that has a target, <code class="docutils literal notranslate"><span class="pre">sample_silkit_new_config</span></code>,
+yourself when an API it uses changes.</p></li>
+<li><p><strong>Changelog</strong> for user-visible changes only: <code class="docutils literal notranslate"><span class="pre">docs/changelog/versions/latest.md</span></code> under <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Added</span></code>, <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Fixed</span></code>
+or <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Changed</span></code>, written for a user.</p></li>
+<li><p>The applicable <strong>merge gates</strong> pass with warnings as errors, and the branch is reviewed as a pull request.</p></li>
+</ul>
+</section>
+<section id="adding-a-participant-configuration-option">
+<h2>Adding a participant-configuration option<a class="headerlink" href="#adding-a-participant-configuration-option" title="Permalink to this heading"></a></h2>
+<p>Every item is required. The <code class="docutils literal notranslate"><span class="pre">schemaPaths_v1</span></code> one is the one that gets missed.</p>
+<ol class="arabic simple">
+<li><p>The field and <code class="docutils literal notranslate"><span class="pre">operator==</span></code> in <code class="docutils literal notranslate"><span class="pre">ParticipantConfiguration.{hpp,cpp}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">YamlReader.cpp</span></code> and <code class="docutils literal notranslate"><span class="pre">YamlWriter.cpp</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ParticipantConfiguration.schema.json</span></code></p></li>
+<li><p>The hardcoded <code class="docutils literal notranslate"><span class="pre">schemaPaths_v1</span></code> in <code class="docutils literal notranslate"><span class="pre">SilKit/source/config/YamlValidator.cpp</span></code>; without it, valid configurations
+are rejected at load</p></li>
+<li><p>The fixtures <code class="docutils literal notranslate"><span class="pre">ParticipantConfiguration_Full.{json,yaml}</span></code></p></li>
+<li><p>The suites <code class="docutils literal notranslate"><span class="pre">Test_ParticipantConfiguration</span></code>, <code class="docutils literal notranslate"><span class="pre">Test_YamlParser</span></code> and <code class="docutils literal notranslate"><span class="pre">Test_YamlValidator</span></code></p></li>
+</ol>
+<p>Then run <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">SilKit/ci/validate_participant_configs.py</span></code>; CI runs it only after the merge.</p>
+</section>
+<section id="git">
+<h2>Git<a class="headerlink" href="#git" title="Permalink to this heading"></a></h2>
+<p>DCO is checked on pull requests (see the merge gates in <a class="reference internal" href="build-and-test.html"><span class="std std-doc">Building and Testing SIL Kit</span></a>).
+Leave the history of a feature branch unrewritten: a missing <code class="docutils literal notranslate"><span class="pre">Signed-off-by:</span></code> gets a warning, not a rebase.</p>
+</section>
+<section id="reviewing">
+<h2>Reviewing<a class="headerlink" href="#reviewing" title="Permalink to this heading"></a></h2>
+<p>A review is done when the security, C++ and user perspectives each have findings citing <code class="docutils literal notranslate"><span class="pre">file:line</span></code>, or
+“nothing to add”. Branches that change only docs, CI or tooling get only the user perspective.</p>
+<ul class="simple">
+<li><p><strong>Security</strong>: peers send attacker-controlled bytes. <code class="docutils literal notranslate"><span class="pre">serdes</span></code> readers bounds-check and survive truncated frames,
+lengths supplied by the network are capped before allocating, queues stay bounded, and default listen addresses
+get no wider.</p></li>
+<li><p><strong>C++</strong>: the lifetime of registered handlers relative to their controller, and everything in
+<a class="reference internal" href="style.html"><span class="std std-doc">C++ Style</span></a> and <a class="reference internal" href="stability.html"><span class="std std-doc">Stability Guarantees</span></a>.</p></li>
+<li><p><strong>User</strong>: old configurations and older peers keep working, the defaults work with no configuration, and the
+changelog is written for a user.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="style.html" class="btn btn-neutral float-left" title="C++ Style" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="release.html" class="btn btn-neutral float-right" title="Version Bumps and the Changelog" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Vector Informatik GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
