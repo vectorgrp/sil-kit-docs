@@ -1,0 +1,260 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demos in Containers &mdash; SIL Kit documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+
+  
+      <script src="../_static/jquery.js"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+      <script src="../_static/doctools.js"></script>
+      <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/version.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Configuration" href="../configuration/configuration.html" />
+    <link rel="prev" title="Tools" href="tool.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+	<a class="icon icon-home" href="../contents.html">
+		SIL Kit
+	</a>
+	
+	<div class="version" id="silkit-version" style="margin-bottom: 0.5em;"></div>
+	<br/>
+	
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">SIL Kit Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-users/users.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/developers.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/simulation.html">Simulation Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/api.html">C/C++ API</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="demos.html">Demos</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="build.html">Building the Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configs.html">Sample participant configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communication.html">Communication Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tool.html">Tools</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Demos in Containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-the-demo">Run the demo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-makes-it-work">What makes it work</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-participants">Add participants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-from-the-sources">Build from the sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use-a-package-you-have">Use a package you have</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use-another-release">Use another release</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities/utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/versioning.html">Semantic Versioning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licenses/license.html">Licenses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/overview.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">SIL Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="demos.html">Demos</a></li>
+      <li class="breadcrumb-item active">Demos in Containers</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="demos-in-containers">
+<span id="sec-docker-demo"></span><h1>Demos in Containers<a class="headerlink" href="#demos-in-containers" title="Permalink to this heading"></a></h1>
+<p>The communication demos, except FlexRay, in one simulation with the registry, the system controller and each participant in its own container, run with Docker Compose.
+The image takes SIL Kit from a release package or another package, or builds it from the sources.</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="#run-the-demo" id="id2">Run the demo</a></p></li>
+<li><p><a class="reference internal" href="#what-makes-it-work" id="id3">What makes it work</a></p></li>
+<li><p><a class="reference internal" href="#add-participants" id="id4">Add participants</a></p></li>
+<li><p><a class="reference internal" href="#build-from-the-sources" id="id5">Build from the sources</a></p></li>
+<li><p><a class="reference internal" href="#use-a-package-you-have" id="id6">Use a package you have</a></p></li>
+<li><p><a class="reference internal" href="#use-another-release" id="id7">Use another release</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Permalink to this heading"></a></h2>
+<p>The sample runs the communication demos with Docker Compose, in one simulation: the <a class="reference internal" href="communication.html#sec-can-demo"><span class="std std-ref">Can</span></a>, <a class="reference internal" href="communication.html#sec-eth-demo"><span class="std std-ref">Ethernet</span></a>, <a class="reference internal" href="communication.html#sec-lin-demo"><span class="std std-ref">Lin</span></a>, <a class="reference internal" href="communication.html#sec-pubsub-demo"><span class="std std-ref">PubSub</span></a> and <a class="reference internal" href="communication.html#sec-rpc-demo"><span class="std std-ref">Rpc</span></a> demos, a registry and a system controller, each in its own container.
+The <a class="reference internal" href="communication.html#sec-flexray-demo"><span class="std std-ref">FlexRay demo</span></a> is left out, as it needs the SIL Kit Network Simulator.
+The demo participants are coordinated and use virtual time synchronization.
+All containers run the same image, which holds the SIL Kit library, the utilities and the demos.
+The container’s command selects the role.</p>
+<dl class="simple">
+<dt>Files</dt><dd><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/vectorgrp/sil-kit/tree/main/Demos/docker/Dockerfile">Dockerfile</a>: the image, with SIL Kit from a release package, built from the sources, or from a package you have</p></li>
+<li><p><a class="reference external" href="https://github.com/vectorgrp/sil-kit/tree/main/Demos/docker/compose.yaml">compose.yaml</a>: the simulation</p></li>
+</ul>
+</dd>
+<dt>Requirements</dt><dd><ul class="simple">
+<li><p>Docker Engine 25 or newer with Docker Compose, or Docker Desktop</p></li>
+<li><p>For the release package: a <code class="docutils literal notranslate"><span class="pre">linux/amd64</span></code> host.
+On <code class="docutils literal notranslate"><span class="pre">arm64</span></code>, <a class="reference internal" href="#sec-docker-demo-source"><span class="std std-ref">build from the sources</span></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="run-the-demo">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Run the demo</a><a class="headerlink" href="#run-the-demo" title="Permalink to this heading"></a></h2>
+<p>In the <code class="docutils literal notranslate"><span class="pre">Demos</span></code> folder of a clone of the repository, or in the <code class="docutils literal notranslate"><span class="pre">SilKit-Demos</span></code> folder of a release package:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd docker</span>
+<span class="go">docker compose up --build</span>
+</pre></div>
+</div>
+<p>Compose builds the image, starts the registry, and starts the other containers once the registry accepts connections.
+The system controller starts the simulation as soon as every demo participant has joined:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">can-reader-1  | [...] [CanReader] [info] [User] --------- Simulation step T=0ms ---------</span>
+<span class="go">can-reader-1  | [...] [CanReader] [info] [User] Receive CAN FD frame: canId=3, data='CAN 1'</span>
+</pre></div>
+</div>
+<p>To follow one demo, open another terminal and name its services, e.g., <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span> <span class="pre">-f</span> <span class="pre">lin-master</span> <span class="pre">lin-slave</span></code>.
+The dynamic Lin demos join as <code class="docutils literal notranslate"><span class="pre">LinMasterDynamic</span></code> and <code class="docutils literal notranslate"><span class="pre">LinSlaveDynamic</span></code> on the network <code class="docutils literal notranslate"><span class="pre">LIN2</span></code>, apart from the Lin demos.</p>
+<p>To stop, press <kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">C</kbd></kbd> or run <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">down</span></code>.
+The system controller ends the simulation, and every container exits.</p>
+</section>
+<section id="what-makes-it-work">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">What makes it work</a><a class="headerlink" href="#what-makes-it-work" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>The registry listens on all interfaces: <code class="docutils literal notranslate"><span class="pre">--listen-uri</span> <span class="pre">silkit://0.0.0.0:8500</span></code>.
+With its default, <code class="docutils literal notranslate"><span class="pre">localhost</span></code>, it accepts connections from its own container only.</p></li>
+<li><p>The participants connect to the registry by its service name: <code class="docutils literal notranslate"><span class="pre">--registry-uri</span> <span class="pre">silkit://registry:8500</span></code> for the demos, <code class="docutils literal notranslate"><span class="pre">--connect-uri</span> <span class="pre">silkit://registry:8500</span></code> for the utilities.
+Compose puts all services on one network, on which the service names resolve to the containers’ addresses.</p></li>
+<li><p>The participants find each other through the registry, which tells each participant the addresses of the others.
+No further ports need to be configured or published.</p></li>
+<li><p>The participants start only after the registry accepts connections: the registry has a health check, and the participants depend on it being healthy.</p></li>
+<li><p>The image runs <code class="docutils literal notranslate"><span class="pre">tini</span></code> as the first process, which forwards <code class="docutils literal notranslate"><span class="pre">SIGTERM</span></code> to the participant, so it stops cleanly.</p></li>
+</ul>
+</section>
+<section id="add-participants">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Add participants</a><a class="headerlink" href="#add-participants" title="Permalink to this heading"></a></h2>
+<p>Containers started with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span></code> join the simulation through the Compose network, <code class="docutils literal notranslate"><span class="pre">sil-kit-demos_default</span></code>.
+The image is <code class="docutils literal notranslate"><span class="pre">sil-kit-demos:release</span></code>, or <code class="docutils literal notranslate"><span class="pre">sil-kit-demos:source</span></code> when <a class="reference internal" href="#sec-docker-demo-source"><span class="std std-ref">built from the sources</span></a>, or <code class="docutils literal notranslate"><span class="pre">sil-kit-demos:package</span></code> when built from a package.
+For example, the <a class="reference internal" href="../utilities/utilities.html#sec-util-monitor"><span class="std std-ref">sil-kit-monitor</span></a>, which shows the participants’ states:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker run --rm -it --network sil-kit-demos_default sil-kit-demos:release \</span>
+<span class="go">    sil-kit-monitor --connect-uri silkit://registry:8500</span>
+</pre></div>
+</div>
+<p>Or a second <code class="docutils literal notranslate"><span class="pre">CanReader</span></code> that joins the running simulation, without virtual time synchronization:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker run --rm -it --network sil-kit-demos_default sil-kit-demos:release \</span>
+<span class="go">    SilKitDemoCanReader --name CanReader2 --registry-uri silkit://registry:8500 --async --autonomous</span>
+</pre></div>
+</div>
+</section>
+<section id="build-from-the-sources">
+<span id="sec-docker-demo-source"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">Build from the sources</a><a class="headerlink" href="#build-from-the-sources" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">source</span></code> target of the Dockerfile builds SIL Kit from the repository instead of downloading a release package.
+Use it for unreleased changes, and on <code class="docutils literal notranslate"><span class="pre">arm64</span></code>, for which there are no release packages.
+It needs a clone of the repository with its submodules, which Compose passes to the build as the <code class="docutils literal notranslate"><span class="pre">silkit-source</span></code> context:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git submodule update --init --recursive</span>
+<span class="go">cd Demos/docker</span>
+<span class="go">SILKIT_FROM=source docker compose up --build</span>
+</pre></div>
+</div>
+<p>In PowerShell, set the variable with <code class="docutils literal notranslate"><span class="pre">$env:SILKIT_FROM=&quot;source&quot;</span></code> first.
+The build directory is kept in a build cache, so a rebuild compiles only what changed.</p>
+<p>The Dockerfile’s <code class="docutils literal notranslate"><span class="pre">build</span></code> stage holds the toolchain and the SIL Kit headers and CMake package in <code class="docutils literal notranslate"><span class="pre">/opt/silkit</span></code>.
+To compile your own participants against it, build the stage from the repository root and start your image <code class="docutils literal notranslate"><span class="pre">FROM</span> <span class="pre">sil-kit-build</span></code>, with <code class="docutils literal notranslate"><span class="pre">-DCMAKE_PREFIX_PATH=/opt/silkit</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker build --target build --build-context silkit-source=. -t sil-kit-build Demos/docker</span>
+</pre></div>
+</div>
+</section>
+<section id="use-a-package-you-have">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Use a package you have</a><a class="headerlink" href="#use-a-package-you-have" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">package</span></code> target takes SIL Kit from an unpacked Linux package instead, e.g., one built by CI.
+Pass the folder that holds <code class="docutils literal notranslate"><span class="pre">bin</span></code> and <code class="docutils literal notranslate"><span class="pre">lib</span></code>, which is the <code class="docutils literal notranslate"><span class="pre">SilKit</span></code> folder in a release package:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">SILKIT_FROM=package SILKIT_PACKAGE=&lt;folder&gt; docker compose up --build</span>
+</pre></div>
+</div>
+<p>The pull request CI runs the demos this way, with the package of its Linux build.</p>
+</section>
+<section id="use-another-release">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Use another release</a><a class="headerlink" href="#use-another-release" title="Permalink to this heading"></a></h2>
+<p>The Dockerfile names the release in <code class="docutils literal notranslate"><span class="pre">SILKIT_VERSION</span></code> and the SHA-256 of its Ubuntu 24.04 package in <code class="docutils literal notranslate"><span class="pre">SILKIT_SHA256</span></code>.
+To use another release, take the checksum of <code class="docutils literal notranslate"><span class="pre">SilKit-&lt;version&gt;-ubuntu-24.04-x86_64-gcc.zip</span></code> from the release’s <code class="docutils literal notranslate"><span class="pre">SHA256</span></code> file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker compose build --build-arg SILKIT_VERSION=&lt;version&gt; --build-arg SILKIT_SHA256=&lt;checksum&gt;</span>
+<span class="go">docker compose up</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tool.html" class="btn btn-neutral float-left" title="Tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../configuration/configuration.html" class="btn btn-neutral float-right" title="Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Vector Informatik GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
