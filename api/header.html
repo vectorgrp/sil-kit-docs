@@ -1,0 +1,197 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Header Files &mdash; SIL Kit documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+
+  
+      <script src="../_static/jquery.js"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+      <script src="../_static/doctools.js"></script>
+      <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/version.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Memory Management" href="memory-management.html" />
+    <link rel="prev" title="C/C++ API" href="api.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+	<a class="icon icon-home" href="../contents.html">
+		SIL Kit
+	</a>
+	
+	<div class="version" id="silkit-version" style="margin-bottom: 0.5em;"></div>
+	<br/>
+	
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">SIL Kit Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-users/users.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/developers.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/simulation.html">Simulation Concepts</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="api.html">C/C++ API</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Header Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#using-the-sil-kit-headers">Using the SIL Kit Headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="memory-management.html">Memory Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#c-api">C++ API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id1">C API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../demos/demos.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities/utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for-developers/versioning.html">Semantic Versioning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licenses/license.html">Licenses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/overview.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">SIL Kit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="api.html">C/C++ API</a></li>
+      <li class="breadcrumb-item active">Header Files</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="header-files">
+<span id="sec-header"></span><h1>Header Files<a class="headerlink" href="#header-files" title="Permalink to this heading"></a></h1>
+<p>The header files are organized hierarchically starting with the <code class="docutils literal notranslate"><span class="pre">silkit</span></code> directory.
+The subdirectory structure resembles the layered architecture of the SIL Kit.
+As a rule of thumb, each component has a subdirectory with its own namespace:</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 9 </span><span class="caption-text">Include Directories</span><a class="headerlink" href="#id1" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Path</p></th>
+<th class="head"><p>Namespace</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>silkit/</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">silkit</span></code></p></td>
+<td><p>Main header, version and macros.</p></td>
+</tr>
+<tr class="row-odd"><td><p>silkit/services/orchestration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SilKit::Services::Orchestration</span></code></p></td>
+<td><p>Synchronization mechanisms.</p></td>
+</tr>
+<tr class="row-even"><td><p>silkit/services</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SilKit::Services</span></code></p></td>
+<td><p><a class="reference internal" href="api.html#sec-api-services"><span class="std std-ref">Simulation and Service</span></a> specific definitions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>silkit/util</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SilKit::Util</span></code></p></td>
+<td><p>Generic programming utilities</p></td>
+</tr>
+<tr class="row-even"><td><p>silkit/config</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SilKit::Config</span></code></p></td>
+<td><p>Data structures representing the SIL Kit <a class="reference internal" href="../configuration/configuration.html"><span class="doc">Configuration</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="simple">
+<dt>The subdirectory layout follows mostly a uniform scheme for substantial SIL Kit components:</dt><dd><ul class="simple">
+<li><p><cite>silkit/&lt;component&gt;/all.hpp</cite> is sufficient to use the component.</p></li>
+<li><p><cite>silkit/&lt;component&gt;/fwd_decl.hpp</cite> contains forward declarations.</p></li>
+<li><p>Data types are declared in <code class="docutils literal notranslate"><span class="pre">silkit/&lt;component&gt;/&lt;Component&gt;Datatypes.hpp</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<section id="using-the-sil-kit-headers">
+<h2>Using the SIL Kit Headers<a class="headerlink" href="#using-the-sil-kit-headers" title="Permalink to this heading"></a></h2>
+<p>The main header file is <code class="docutils literal notranslate"><span class="pre">silkit/SilKit.hpp</span></code> which defines the
+<a class="reference internal" href="participant.html#_CPPv4N6SilKit17CreateParticipantENSt10shared_ptrIN6SilKit6Config25IParticipantConfigurationEEERKNSt6stringE" title="SilKit::CreateParticipant"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">CreateParticipant()</span></code></a> function.
+Version information can be retrieved using the <code class="docutils literal notranslate"><span class="pre">silkit/SilKitVersion.hpp</span></code> header
+and its functions, e.g., by using the
+<a class="reference internal" href="participant.html#_CPPv4N6SilKit7Version6StringEv" title="SilKit::Version::String"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Version::String()</span></code></a> function.</p>
+</section>
+<section id="further-reading">
+<h2>Further Reading<a class="headerlink" href="#further-reading" title="Permalink to this heading"></a></h2>
+<p>Refer to the <a class="reference internal" href="api.html"><span class="doc">API overview</span></a> for a description of the available
+services and interfaces.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="api.html" class="btn btn-neutral float-left" title="C/C++ API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="memory-management.html" class="btn btn-neutral float-right" title="Memory Management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Vector Informatik GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
